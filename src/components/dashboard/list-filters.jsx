@@ -62,3 +62,27 @@ export function SelectFilter({ list, name, label, options }) {
     </label>
   );
 }
+
+// Days are counted in Bangladesh time, and the last day is included.
+function getDayStart(day, offset = 0) {
+  if (!day) return "";
+  const date = new Date(`${day}T00:00:00+06:00`);
+  date.setUTCDate(date.getUTCDate() + offset);
+  return date.toISOString();
+}
+
+export function DateFilter({ list }) {
+  return [
+    ["from", "From", 0],
+    ["to", "To", 1],
+  ].map(([name, label, offset]) => (
+    <label key={name} className="flex items-center gap-2 text-sm text-muted max-sm:flex-1">
+      {label}
+      <input
+        type="date"
+        onChange={(event) => list.setFilter(name, getDayStart(event.target.value, offset))}
+        className={`${FIELD} w-full text-foreground`}
+      />
+    </label>
+  ));
+}

@@ -68,6 +68,7 @@ export default function MonthlyChart({ label, data, series, formatValue = String
             />
             {series.length > 1 && (
               <Legend
+                itemSorter={null}
                 iconType="circle"
                 iconSize={8}
                 formatter={(name) => <span className="text-sm text-foreground">{name}</span>}

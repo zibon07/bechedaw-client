@@ -11,7 +11,7 @@ export function useList(path, initialFilters = {}) {
   const params = new URLSearchParams(
     Object.entries({ ...filters, page }).filter(([, value]) => value)
   );
-  const result = useApi(`${path}?${params}`);
+  const result = useApi(`${path}${path.includes("?") ? "&" : "?"}${params}`);
 
   // The last row of a page can disappear after an action, so step back.
   const lastPage = result.meta?.totalPages;

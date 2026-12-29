@@ -69,7 +69,10 @@ export default function ListingForm({ listing, categories }) {
         description="Up to 6. The first one is the cover. JPG, PNG or WebP, 4 MB each."
         max={6}
         value={images}
-        onChange={setImages}
+        onChange={(links) => {
+          setImages(links);
+          setError(null);
+        }}
         onBusyChange={setIsUploading}
       />
       <TextInput

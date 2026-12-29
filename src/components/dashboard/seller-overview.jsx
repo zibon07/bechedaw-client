@@ -15,7 +15,7 @@ export default function SellerOverview() {
     <Overview path="/analytics/seller">
       {({ listings, totalOrders, revenue, pendingShipments, rating, trend, recentOrders }) => (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
             <StatCard icon={Wallet} label="Total revenue" value={formatPrice(revenue)} href={`${BASE}/payments`} />
             <StatCard icon={Package} label="Total orders" value={totalOrders} href={`${BASE}/sales`} />
             <StatCard icon={Truck} label="Waiting to be shipped" value={pendingShipments} href={`${BASE}/sales`} />

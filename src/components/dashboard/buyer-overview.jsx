@@ -15,7 +15,7 @@ export default function BuyerOverview() {
     <Overview path="/analytics/user">
       {({ totalOrders, totalSpent, wishlistCount, reviewCount, recentOrders, recentReviews }) => (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <StatCard icon={Package} label="Total orders" value={totalOrders} href={`${BASE}/orders`} />
             <StatCard icon={Wallet} label="Total spent" value={formatPrice(totalSpent)} href={`${BASE}/payments`} />
             <StatCard icon={Heart} label="Wishlist" value={wishlistCount} href={`${BASE}/wishlist`} />

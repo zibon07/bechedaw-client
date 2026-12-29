@@ -71,7 +71,10 @@ export default function ApplicationForm({ application, onSubmitted }) {
         description="JPG, PNG or WebP, up to 4 MB. The image is stored at an unlisted web link, so cover any number you do not want to share."
         max={1}
         value={documents}
-        onChange={setDocuments}
+        onChange={(links) => {
+          setDocuments(links);
+          setError(null);
+        }}
         onBusyChange={setIsUploading}
       />
       <FormError>{error}</FormError>
