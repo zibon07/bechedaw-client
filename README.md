@@ -2,7 +2,7 @@
 
 Bechedaw.com is a community marketplace for pre-owned goods in Bangladesh. It makes second-hand trading safer: an admin approves sellers and listings, payments go through Stripe, and only real buyers can leave reviews.
 
-- **Live site:** added after deployment
+- **Live site:** https://bechedaw-market.vercel.app
 - **Server repository:** https://github.com/zibon07/bechedaw-server
 
 ## Screenshots
