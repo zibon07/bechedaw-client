@@ -53,7 +53,7 @@ Test card: `4242 4242 4242 4242`, any future date and any CVC.
 - **Seller dashboard:** revenue charts, listings, sales, payments and purchases
 - **Admin dashboard:** platform charts, users, seller requests, listings, categories, orders, transactions and reviews
 - **Bechedaw Assistant:** an AI chat that finds items from the live listings
-- In-app notifications
+- In-app notifications, including an alert when a saved item gets cheaper
 - Responsive layout, with loading, empty and error states
 
 ## Run locally

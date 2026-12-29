@@ -6,7 +6,7 @@ export const metadata = { title: "Wishlist" };
 export default function WishlistPage() {
   return (
     <>
-      <DashboardHeading title="Wishlist" description="Items you saved for later." />
+      <DashboardHeading title="Wishlist" description="Items you saved for later. We will tell you if one gets cheaper." />
       <WishlistPanel />
     </>
   );
