@@ -11,3 +11,10 @@ export const SORT_LABELS = {
   "price-asc": "Price: low to high",
   "price-desc": "Price: high to low",
 };
+
+export const LISTING_STATUS_OPTIONS = [
+  ["pending", "Pending"],
+  ["approved", "Approved"],
+  ["rejected", "Rejected"],
+  ["sold", "Sold"],
+];
