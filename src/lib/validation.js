@@ -21,3 +21,9 @@ export function getImageError(file) {
   if (file.size > MAX_IMAGE_BYTES) return "Images must be 4 MB or smaller";
   return null;
 }
+
+// Empty is allowed; use isRequired on the field where a number is needed.
+export function getPhoneError(phone) {
+  if (!phone || /^\+?[0-9][0-9 -]{6,18}$/.test(phone.trim())) return null;
+  return "Please enter a valid phone number";
+}
