@@ -8,6 +8,7 @@ import { useState } from "react";
 import ButtonLink from "@/components/ui/button-link";
 import Container from "@/components/ui/container";
 import Logo from "@/components/ui/logo";
+import { resetApiState } from "@/lib/api-client";
 import { authClient } from "@/lib/auth-client";
 import { MAIN_LINKS } from "@/lib/navigation";
 import SearchForm from "./search-form";
@@ -31,6 +32,7 @@ export default function Navbar() {
       toast.danger("Could not log you out. Please try again.");
       return;
     }
+    await resetApiState();
     toast.success("You are logged out");
     router.push("/");
     router.refresh();

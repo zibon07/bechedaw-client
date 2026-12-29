@@ -8,6 +8,7 @@ import AvatarPicker from "@/components/forms/avatar-picker";
 import PasswordInput from "@/components/forms/password-input";
 import SubmitButton from "@/components/forms/submit-button";
 import TextInput from "@/components/forms/text-input";
+import { resetApiState } from "@/lib/api-client";
 import { authClient } from "@/lib/auth-client";
 import { uploadImage } from "@/lib/upload-image";
 import { getNameError, getPasswordError } from "@/lib/validation";
@@ -66,6 +67,7 @@ export default function RegisterForm({ initialType }) {
       return;
     }
 
+    await resetApiState();
     if (photo) await savePhoto();
     toast.success("Welcome to Bechedaw.com!", {
       description:

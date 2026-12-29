@@ -6,6 +6,7 @@ import { useState } from "react";
 import PasswordInput from "@/components/forms/password-input";
 import SubmitButton from "@/components/forms/submit-button";
 import TextInput from "@/components/forms/text-input";
+import { resetApiState } from "@/lib/api-client";
 import { authClient } from "@/lib/auth-client";
 
 export default function LoginForm({ redirectTo, initialError }) {
@@ -33,6 +34,7 @@ export default function LoginForm({ redirectTo, initialError }) {
       return;
     }
 
+    await resetApiState();
     toast.success("Welcome back!");
     router.push(redirectTo);
     router.refresh();
