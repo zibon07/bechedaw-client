@@ -9,7 +9,7 @@ export default function ProfileSummary() {
   const { data: user, error, refresh } = useApi("/users/me");
 
   return (
-    <Container className="py-10">
+    <Container className="px-0">
       {error ? (
         <ErrorState message={error.message} onRetry={refresh} />
       ) : user ? (

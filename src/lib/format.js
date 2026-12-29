@@ -12,3 +12,18 @@ export function formatDate(value) {
     timeZone: "Asia/Dhaka",
   });
 }
+
+const relativeFormat = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+const TIME_UNITS = [
+  ["day", 86400],
+  ["hour", 3600],
+  ["minute", 60],
+];
+
+// "5 minutes ago", or the date once it is more than a week old.
+export function formatTimeAgo(value) {
+  const seconds = (Date.now() - new Date(value).getTime()) / 1000;
+  if (seconds >= 7 * 86400) return formatDate(value);
+  const [unit, size] = TIME_UNITS.find(([, length]) => seconds >= length) ?? [];
+  return unit ? relativeFormat.format(-Math.floor(seconds / size), unit) : "Just now";
+}

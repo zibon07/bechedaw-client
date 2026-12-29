@@ -1,14 +1,14 @@
 "use client";
 
-import { Skeleton, toast } from "@heroui/react";
+import { Skeleton } from "@heroui/react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import ButtonLink from "@/components/ui/button-link";
 import Container from "@/components/ui/container";
 import Logo from "@/components/ui/logo";
-import { resetApiState } from "@/lib/api-client";
+import { useLogout } from "@/hooks/use-logout";
 import { authClient } from "@/lib/auth-client";
 import { MAIN_LINKS } from "@/lib/navigation";
 import SearchForm from "./search-form";
@@ -20,23 +20,11 @@ function isActive(pathname, href) {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
+  const logout = useLogout();
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
-
-  async function handleLogout() {
-    const { error } = await authClient.signOut();
-    if (error) {
-      toast.danger("Could not log you out. Please try again.");
-      return;
-    }
-    await resetApiState();
-    toast.success("You are logged out");
-    router.push("/");
-    router.refresh();
-  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
@@ -69,7 +57,7 @@ export default function Navbar() {
           {isPending ? (
             <Skeleton className="size-8 rounded-full" />
           ) : user ? (
-            <UserMenu user={user} onLogout={handleLogout} />
+            <UserMenu user={user} onLogout={logout} />
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <ButtonLink href="/login" variant="ghost" size="sm">
