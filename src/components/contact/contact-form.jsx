@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, FieldError, Form, Label, TextArea, TextField } from "@heroui/react";
+import { Button, Form } from "@heroui/react";
+import TextAreaInput from "@/components/forms/text-area-input";
 import TextInput from "@/components/forms/text-input";
 import { CONTACT } from "@/lib/contact-details";
 
@@ -25,11 +26,14 @@ export default function ContactForm() {
       <h2 className="text-2xl font-bold">Write to us</h2>
       <TextInput name="name" label="Your name" autoComplete="name" isRequired maxLength={60} />
       <TextInput name="subject" label="Subject" isRequired maxLength={100} />
-      <TextField name="message" isRequired minLength={10} maxLength={1500} fullWidth>
-        <Label>Message</Label>
-        <TextArea rows={5} />
-        <FieldError />
-      </TextField>
+      <TextAreaInput
+        name="message"
+        label="Message"
+        rows={5}
+        isRequired
+        minLength={10}
+        maxLength={1500}
+      />
       <Button type="submit">Open in email app</Button>
       <p className="text-sm text-muted">
         This opens your email app with the message ready to send.

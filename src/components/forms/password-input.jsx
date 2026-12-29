@@ -3,6 +3,7 @@
 import { Description, FieldError, InputGroup, Label, TextField } from "@heroui/react";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
+import { refreshFieldError } from "@/lib/refresh-field-error";
 
 export default function PasswordInput({ label, description, autoComplete, ...props }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -12,7 +13,7 @@ export default function PasswordInput({ label, description, autoComplete, ...pro
     <TextField fullWidth isRequired type={isVisible ? "text" : "password"} {...props}>
       <Label>{label}</Label>
       <InputGroup>
-        <InputGroup.Input autoComplete={autoComplete} />
+        <InputGroup.Input onInput={refreshFieldError} autoComplete={autoComplete} />
         <InputGroup.Suffix>
           <button
             type="button"
