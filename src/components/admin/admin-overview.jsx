@@ -18,18 +18,18 @@ export default function AdminOverview() {
       {(data) => (
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
-            <StatCard icon={Wallet} label="Sales volume" value={formatPrice(data.revenue)} hint={`Paid orders: ${data.paidOrders}`} href={`${BASE}/transactions`} />
+            <StatCard icon={Wallet} label="Total revenue" value={formatPrice(data.revenue)} hint={`Paid orders: ${data.paidOrders}`} href={`${BASE}/transactions`} />
             <StatCard icon={ClipboardList} label="Total orders" value={data.totalOrders} href={`${BASE}/orders`} />
             <StatCard
               icon={Users}
-              label="Users"
+              label="Total users"
               value={data.totalUsers}
               hint={`${data.users.user ?? 0} buyers`}
               href={`${BASE}/users`}
             />
             <StatCard
               icon={Store}
-              label="Sellers"
+              label="Total sellers"
               value={data.users.seller ?? 0}
               hint={`${data.sellers.approved ?? 0} approved, ${data.sellers.pending ?? 0} pending`}
               href={`${BASE}/sellers`}
