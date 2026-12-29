@@ -46,6 +46,7 @@ Test card: `4242 4242 4242 4242`, any future date and any CVC.
 ## Features
 
 - Email and Google login, with a Buy or Sell choice at sign-up
+- **JWT authentication:** BetterAuth signs a 15-minute JWT, every protected API request sends it as a Bearer token, and the Express server verifies its signature before checking the role
 - Search, filters, sorting and pagination kept in the page address
 - Listing details with a photo gallery, seller rating and reviews
 - Stripe checkout, payment retry and PDF receipts
