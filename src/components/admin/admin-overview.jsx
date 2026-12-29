@@ -1,41 +1,48 @@
 "use client";
 
-import { ClipboardList, Store, Tag, Users, Wallet } from "lucide-react";
+import { ClipboardList, FileText, Store, Tag, Users, Wallet } from "lucide-react";
 import BarList from "@/components/charts/bar-list";
 import MonthlyChart from "@/components/charts/monthly-chart";
 import Overview from "@/components/dashboard/overview";
 import Panel from "@/components/dashboard/panel";
 import StatCard from "@/components/dashboard/stat-card";
 import { formatPrice } from "@/lib/format";
+import { LISTING_STATUS_OPTIONS } from "@/lib/listing-options";
 import { ORDER_STATUS_OPTIONS } from "@/lib/order-options";
 
 const BASE = "/dashboard/admin";
-const sum = (counts) => Object.values(counts).reduce((total, count) => total + count, 0);
 
 export default function AdminOverview() {
   return (
     <Overview path="/analytics/admin">
       {(data) => (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
             <StatCard icon={Wallet} label="Sales volume" value={formatPrice(data.revenue)} hint={`Paid orders: ${data.paidOrders}`} href={`${BASE}/transactions`} />
             <StatCard icon={ClipboardList} label="Total orders" value={data.totalOrders} href={`${BASE}/orders`} />
             <StatCard
               icon={Users}
               label="Users"
-              value={sum(data.users)}
-              hint={`Sellers: ${data.users.seller ?? 0}`}
+              value={data.totalUsers}
+              hint={`${data.users.user ?? 0} buyers`}
               href={`${BASE}/users`}
             />
             <StatCard
+              icon={Store}
+              label="Sellers"
+              value={data.users.seller ?? 0}
+              hint={`${data.sellers.approved ?? 0} approved, ${data.sellers.pending ?? 0} pending`}
+              href={`${BASE}/sellers`}
+            />
+            <StatCard
               icon={Tag}
-              label="Active listings"
-              value={data.listings.approved ?? 0}
-              hint={`${data.listings.pending ?? 0} waiting for review`}
+              label="Total listings"
+              value={data.totalListings}
+              hint={`${data.listings.approved ?? 0} active, ${data.listings.pending ?? 0} pending, ${data.listings.sold ?? 0} sold`}
               href={`${BASE}/listings`}
             />
             <StatCard
-              icon={Store}
+              icon={FileText}
               label="Seller requests"
               value={data.applications.pending ?? 0}
               hint="Waiting for review"
@@ -69,6 +76,15 @@ export default function AdminOverview() {
                   value: data.orders[status] ?? 0,
                 }))}
                 emptyText="No orders yet."
+              />
+            </Panel>
+            <Panel title="Listings by status">
+              <BarList
+                items={LISTING_STATUS_OPTIONS.map(([status, label]) => ({
+                  label,
+                  value: data.listings[status] ?? 0,
+                }))}
+                emptyText="No listings yet."
               />
             </Panel>
             <Panel title="Popular categories">

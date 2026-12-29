@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Package, Star, Tag, Truck, Wallet } from "lucide-react";
+import { Package, Star, Tag, Truck, Wallet } from "lucide-react";
 import MonthlyChart from "@/components/charts/monthly-chart";
 import RecentOrders from "@/components/orders/recent-orders";
 import { formatPrice } from "@/lib/format";
@@ -13,20 +13,19 @@ const BASE = "/dashboard/seller";
 export default function SellerOverview() {
   return (
     <Overview path="/analytics/seller">
-      {({ listings, totalOrders, revenue, pendingShipments, rating, trend, recentOrders }) => (
+      {({ listings, totalListings, totalOrders, revenue, pendingShipments, rating, trend, recentOrders }) => (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-5">
             <StatCard icon={Wallet} label="Total revenue" value={formatPrice(revenue)} href={`${BASE}/payments`} />
             <StatCard icon={Package} label="Total orders" value={totalOrders} href={`${BASE}/sales`} />
             <StatCard icon={Truck} label="Waiting to be shipped" value={pendingShipments} href={`${BASE}/sales`} />
             <StatCard
               icon={Tag}
-              label="Active listings"
-              value={listings.approved ?? 0}
-              hint={`${listings.sold ?? 0} sold`}
+              label="Total listings"
+              value={totalListings}
+              hint={`${listings.approved ?? 0} active, ${listings.pending ?? 0} pending, ${listings.sold ?? 0} sold`}
               href={`${BASE}/listings`}
             />
-            <StatCard icon={Clock} label="Listings in review" value={listings.pending ?? 0} href={`${BASE}/listings`} />
             <StatCard
               icon={Star}
               label="Your rating"
