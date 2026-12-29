@@ -1,25 +1,11 @@
-import { Search } from "lucide-react";
-import ButtonLink from "@/components/ui/button-link";
-import Container from "@/components/ui/container";
-import EmptyState from "@/components/ui/empty-state";
-import SectionHeading from "@/components/ui/section-heading";
+import Hero from "@/components/home/hero";
+import HowItWorks from "@/components/home/how-it-works";
 
 export default function HomePage() {
   return (
-    <Container className="py-10">
-
-      <div className="mt-10">
-        <SectionHeading
-          title="Featured listings"
-          description="Pre-owned goods from verified sellers."
-        />
-        <EmptyState
-          icon={Search}
-          title="No listings yet"
-          description="Approved listings will appear here."
-          action={<ButtonLink href="/">Explore Listings</ButtonLink>}
-        />
-      </div>
-    </Container>
+    <>
+      <Hero />
+      <HowItWorks />
+    </>
   );
 }
