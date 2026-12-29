@@ -5,13 +5,31 @@ Bechedaw.com is a community marketplace for pre-owned goods in Bangladesh. It ma
 - **Live site:** added after deployment
 - **Server repository:** https://github.com/zibon07/bechedaw-server
 
+## Screenshots
+
+<img src="docs/screenshots/home.webp" alt="Home page with the hero section and featured listings" width="100%">
+
+| Browse listings | Listing details |
+| --- | --- |
+| <img src="docs/screenshots/browse.webp" alt="Listings page with filters and sorting" width="100%"> | <img src="docs/screenshots/listing.webp" alt="Listing page with photo, price, Buy Now and seller rating" width="100%"> |
+
+| Admin dashboard | Seller dashboard | Buyer dashboard |
+| --- | --- | --- |
+| <img src="docs/screenshots/admin-dashboard.webp" alt="Admin overview with platform totals and charts" width="100%"> | <img src="docs/screenshots/seller-dashboard.webp" alt="Seller overview with revenue and order charts" width="100%"> | <img src="docs/screenshots/buyer-dashboard.webp" alt="Buyer overview with recent orders and reviews" width="100%"> |
+
+### On a phone
+
+| Home | Browse | Listing |
+| --- | --- | --- |
+| <img src="docs/screenshots/mobile-home.webp" alt="Home page on a phone" width="260"> | <img src="docs/screenshots/mobile-browse.webp" alt="Two listings per row on a phone" width="260"> | <img src="docs/screenshots/mobile-listing.webp" alt="Listing page on a phone with a fixed Buy Now bar" width="260"> |
+
 ## Test accounts
 
-| Role | Email |
-| --- | --- |
-| Admin | admin@bechedaw.test |
-| Seller | seller@bechedaw.test |
-| Buyer | buyer@bechedaw.test |
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@bechedaw.test | `Bechedaw1545` |
+| Seller | seller@bechedaw.test | `Bechedaw1545` |
+| Buyer | buyer@bechedaw.test | `Bechedaw1545` |
 
 Test card: `4242 4242 4242 4242`, any future date and any CVC.
 
