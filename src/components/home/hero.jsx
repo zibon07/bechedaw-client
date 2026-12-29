@@ -20,17 +20,17 @@ function Tag({ icon: Icon, children, className }) {
 export default function Hero() {
   return (
     <section className="overflow-hidden bg-brand-dark text-white">
-      <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+      <Container className="grid items-center gap-8 py-8 sm:gap-12 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
         <div>
-          <h1 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             Your old favourite is someone&apos;s{" "}
             <span className="text-brand-amber">next great find.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-white/80">
+          <p className="mt-4 max-w-xl sm:mt-6 sm:text-lg text-white/80">
             Buy and sell pre-owned phones, furniture, books and more with verified
             sellers near you. Every listing is checked and every payment is secure.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex gap-3 max-sm:*:flex-1 max-sm:*:px-3 sm:mt-8">
             <ButtonLink
               href="/become-seller"
               size="lg"
@@ -57,7 +57,7 @@ export default function Hero() {
             Secure payments
           </Tag>
           <div className="grid grid-cols-5 grid-rows-2 gap-3">
-            <div className="relative col-span-3 row-span-2 aspect-[3/4] overflow-hidden rounded-2xl">
+            <div className="relative col-span-3 row-span-2 aspect-square sm:aspect-[3/4] overflow-hidden rounded-2xl">
               <Image
                 src={photo("1586023492125-27b2c045efd7", "w=900&h=1200")}
                 alt="Yellow armchair beside a floor lamp in a bright room"

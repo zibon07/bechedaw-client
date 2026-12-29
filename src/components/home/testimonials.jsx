@@ -10,14 +10,14 @@ export default async function Testimonials() {
   if (!reviews.length) return null;
 
   return (
-    <Container className="py-16">
+    <Container className="py-10 sm:py-16">
       <SectionHeading
         title="What buyers say"
         description="Reviews from people who received their item."
       />
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {reviews.map(({ _id, reviewer, rating, comment, listing }) => (
-          <li key={_id} className="flex flex-col rounded-2xl border border-border bg-surface p-6">
+          <li key={_id} className="flex flex-col rounded-2xl border border-border bg-surface p-5 sm:p-6">
             <StarRating rating={rating} />
             <blockquote className="mt-4 flex-1 break-words">{comment}</blockquote>
             <div className="mt-6 flex items-center gap-3">

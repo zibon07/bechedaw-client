@@ -15,7 +15,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Container className="pt-16">
+      <Container className="pt-10 sm:pt-16">
         <SectionHeading
           title="Featured listings"
           description="Hand-picked items from verified sellers."
@@ -30,7 +30,7 @@ export default function HomePage() {
         </Suspense>
       </Container>
       <HowItWorks />
-      <Container className="pb-16">
+      <Container className="pb-10 sm:pb-16">
         <SectionHeading
           title="Popular categories"
           description="Pick a category to see what is available now."

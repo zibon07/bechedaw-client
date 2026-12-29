@@ -32,19 +32,19 @@ const BENEFITS = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-surface-secondary py-16">
-      <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+    <section className="bg-surface-secondary py-10 sm:py-16">
+      <Container className="grid gap-6 sm:gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="text-3xl font-bold sm:text-4xl">Why choose Bechedaw.com?</h2>
-          <p className="mt-4 text-lg text-muted">
+          <h2 className="text-2xl font-bold sm:text-4xl">Why choose Bechedaw.com?</h2>
+          <p className="mt-2 sm:mt-4 sm:text-lg text-muted">
             Buying second-hand should not feel like a gamble. We take out the guesswork
             that comes with social media groups.
           </p>
         </div>
         <ul className="divide-y divide-border">
           {BENEFITS.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Reveal className="flex gap-5 py-6 first:pt-0">
+            <li key={title} className="py-4 first:pt-0 sm:py-6">
+              <Reveal className="flex gap-4 sm:gap-5">
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface text-accent">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
