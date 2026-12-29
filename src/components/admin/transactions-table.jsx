@@ -7,6 +7,7 @@ import { FilterBar, SearchFilter, SelectFilter } from "@/components/dashboard/li
 import StatusBadge from "@/components/ui/status-badge";
 import { useList } from "@/hooks/use-list";
 import { formatDateTime, formatPrice } from "@/lib/format";
+import { getOrderNumber } from "@/lib/order-options";
 import PersonCell from "./person-cell";
 
 const STATUSES = [
@@ -31,7 +32,16 @@ const COLUMNS = [
       </>
     ),
   },
+  {
+    label: "Order",
+    render: ({ orderId }) => getOrderNumber(orderId),
+    className: "font-mono",
+  },
   { label: "Buyer", render: ({ buyer }) => <PersonCell user={buyer} /> },
+  {
+    label: "Seller",
+    render: ({ seller }) => seller?.businessName || seller?.name || "Removed account",
+  },
   { label: "Date", render: ({ paidAt, createdAt }) => formatDateTime(paidAt ?? createdAt) },
   { label: "Method", render: ({ method }) => method, className: "capitalize" },
   { label: "Amount", render: ({ amount }) => formatPrice(amount), className: "font-semibold" },

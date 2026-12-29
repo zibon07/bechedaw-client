@@ -42,6 +42,7 @@ export default function SalesTable() {
     },
     { label: "Date", render: ({ createdAt }) => formatDate(createdAt), className: "whitespace-nowrap" },
     { label: "Total", render: ({ amount }) => formatPrice(amount), className: "font-semibold" },
+    { label: "Payment", render: ({ paymentStatus }) => <StatusBadge status={paymentStatus} /> },
     { label: "Status", render: ({ status }) => <StatusBadge status={status} /> },
     {
       label: "Action",
