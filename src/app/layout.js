@@ -23,9 +23,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} antialiased`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${heading.variable} ${body.variable} antialiased`}
+    >
       <body className="flex min-h-dvh flex-col">
-        <Toast.Provider placement="top end" />
+        <Toast.Provider placement="bottom" />
         {children}
       </body>
     </html>

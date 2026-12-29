@@ -14,7 +14,9 @@ const PASSWORD_FIELDS = {
   "/reset-password": "newPassword",
 };
 
-const hasGoogle = process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET;
+export const hasGoogle = Boolean(
+  process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+);
 
 export const auth = betterAuth({
   database: mongodbAdapter(db),
