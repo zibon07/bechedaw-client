@@ -105,7 +105,11 @@ export default async function ListingPage({ params }) {
               {listing.views} {listing.views === 1 ? "view" : "views"}
             </li>
           </ul>
-          <ListingActions listingId={listing._id} sellerId={listing.sellerId} />
+          <ListingActions
+            listingId={listing._id}
+            sellerId={listing.sellerId}
+            price={listing.price}
+          />
           {listing.seller && (
             <SellerCard seller={listing.seller} rating={reviews?.meta.rating} />
           )}

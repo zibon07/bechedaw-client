@@ -30,6 +30,24 @@
 
   --brand-dark: #12332a;
   --brand-amber: #f2b13a;
+
+  --action-bar-height: 4.5rem;
+  --action-bar-space: 0px;
+}
+
+/* Keeps the footer, messages and the assistant button clear of the listing page's bottom bar. */
+@media (width < 64rem) {
+  :root:has([data-action-bar]) {
+    --action-bar-space: var(--action-bar-height);
+  }
+
+  body {
+    padding-bottom: var(--action-bar-space);
+  }
+
+  .toast-region--bottom {
+    bottom: calc(1rem + var(--action-bar-space));
+  }
 }
 
 @theme inline {

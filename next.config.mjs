@@ -3,6 +3,8 @@ const nextConfig = {
   // Do not generate AGENTS.md in this repository.
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // The development badge would cover the price in the listing page bar on phones.
+  devIndicators: false,
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "i.ibb.co" },

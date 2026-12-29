@@ -84,13 +84,13 @@ export default function AssistantWidget() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[calc(1rem+var(--action-bar-space))] right-4 z-40 sm:bottom-[calc(1.5rem+var(--action-bar-space))] sm:right-6">
       {isOpen && (
         <section
           role="dialog"
           aria-label="Bechedaw Assistant"
           onKeyDown={(event) => event.key === "Escape" && close()}
-          className="absolute bottom-0 right-0 flex h-[min(36rem,calc(100dvh-6rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl"
+          className="absolute bottom-0 right-0 flex h-[min(36rem,calc(100dvh-6rem-var(--action-bar-space)))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl"
         >
           <header className="flex items-center justify-between gap-3 bg-brand-dark px-4 py-3 text-white">
             <div>
