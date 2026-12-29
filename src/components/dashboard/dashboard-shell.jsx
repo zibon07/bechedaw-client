@@ -2,6 +2,7 @@
 
 import { Drawer } from "@heroui/react";
 import { Menu, Store } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import AssistantWidget from "@/components/assistant/assistant-widget";
 import UserMenu from "@/components/layout/user-menu";
@@ -16,6 +17,8 @@ const ROLE_LABELS = { user: "Buyer", seller: "Seller", admin: "Admin" };
 
 export default function DashboardShell({ user: initialUser, children }) {
   const logout = useLogout();
+  // The assistant button would cover the send button of a chat.
+  const isChat = usePathname().includes("/messages");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   // The session hook picks up profile changes without a reload.
   const { data: session } = authClient.useSession();
@@ -53,7 +56,7 @@ export default function DashboardShell({ user: initialUser, children }) {
         </main>
       </div>
 
-      {initialUser.role !== "admin" && <AssistantWidget />}
+      {initialUser.role !== "admin" && !isChat && <AssistantWidget />}
 
       <Drawer.Backdrop isOpen={isMenuOpen} onOpenChange={setIsMenuOpen}>
         <Drawer.Content placement="left">

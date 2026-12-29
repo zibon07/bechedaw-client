@@ -7,6 +7,7 @@ import ListingActions from "@/components/listings/listing-actions";
 import ListingGallery from "@/components/listings/listing-gallery";
 import ListingGrid, { ListingGridSkeleton } from "@/components/listings/listing-grid";
 import SellerCard from "@/components/listings/seller-card";
+import MessageSeller from "@/components/messages/message-seller";
 import SellerReviews from "@/components/reviews/seller-reviews";
 import ViewCounter from "@/components/listings/view-counter";
 import Container from "@/components/ui/container";
@@ -113,6 +114,7 @@ export default async function ListingPage({ params }) {
           {listing.seller && (
             <SellerCard seller={listing.seller} rating={reviews?.meta.rating} />
           )}
+          <MessageSeller listingId={listing._id} sellerId={listing.sellerId} />
         </div>
       </div>
 
