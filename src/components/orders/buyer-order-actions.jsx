@@ -7,6 +7,7 @@ import TextAreaInput from "@/components/forms/text-area-input";
 import RatingInput from "@/components/reviews/rating-input";
 import ButtonLink from "@/components/ui/button-link";
 import { api } from "@/lib/api-client";
+import ReceiptButton from "./receipt-button";
 
 export default function BuyerOrderActions({ order, onChange }) {
   const [isChecking, setIsChecking] = useState(false);
@@ -86,6 +87,9 @@ export default function BuyerOrderActions({ order, onChange }) {
             maxLength={500}
           />
         </ActionDialog>
+      )}
+      {order.paidAt && (
+        <ReceiptButton orderId={_id} size="sm" />
       )}
       {paymentStatus === "paid" && !refundRequest && (
         <ActionDialog

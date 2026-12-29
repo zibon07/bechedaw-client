@@ -119,6 +119,7 @@ export default function OrderDetails({ id, backHref, backLabel, showSeller = tru
                 ["Total", formatPrice(order.amount)],
                 ["Status", <StatusBadge key="status" status={order.paymentStatus} />],
                 ["Paid on", order.paidAt && formatDateTime(order.paidAt)],
+                ["Transaction", order.payment?.transactionId],
               ]}
             />
           </Panel>
