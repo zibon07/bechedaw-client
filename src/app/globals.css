@@ -1,26 +1,63 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 
+/* Bechedaw palette: deep green for trust and reuse, amber for highlights. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf6ed;
+  --foreground: #1c2a23;
+  --muted: #5b6860;
+
+  --surface: #ffffff;
+  --surface-secondary: #f4eee1;
+  --surface-tertiary: #ebe3d2;
+
+  --accent: #1d4d3a;
+  --accent-foreground: #ffffff;
+  --default: #ece5d6;
+  --default-foreground: #1c2a23;
+
+  --success: #2f7d4f;
+  --success-foreground: #ffffff;
+  --warning: #e5a11f;
+  --warning-foreground: #2b1d02;
+  --danger: #b93a2b;
+  --danger-foreground: #ffffff;
+
+  --border: #ddd3bf;
+  --separator: #e6ddcb;
+  --field-border: #cfc4ad;
+  --field-border-width: 1px;
+
+  --brand-dark: #12332a;
+  --brand-amber: #f2b13a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-amber: var(--brand-amber);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
