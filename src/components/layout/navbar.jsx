@@ -1,12 +1,14 @@
 "use client";
 
+import { Skeleton, toast } from "@heroui/react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import ButtonLink from "@/components/ui/button-link";
 import Container from "@/components/ui/container";
 import Logo from "@/components/ui/logo";
+import { authClient } from "@/lib/auth-client";
 import { MAIN_LINKS } from "@/lib/navigation";
 import SearchForm from "./search-form";
 import UserMenu from "./user-menu";
@@ -15,10 +17,24 @@ function isActive(pathname, href) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-export default function Navbar({ user = null, onLogout }) {
+export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
+
+  async function handleLogout() {
+    const { error } = await authClient.signOut();
+    if (error) {
+      toast.danger("Could not log you out. Please try again.");
+      return;
+    }
+    toast.success("You are logged out");
+    router.push("/");
+    router.refresh();
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
@@ -48,8 +64,10 @@ export default function Navbar({ user = null, onLogout }) {
         <SearchForm className="ml-auto hidden max-w-md flex-1 md:block xl:max-w-72" />
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          {user ? (
-            <UserMenu user={user} onLogout={onLogout} />
+          {isPending ? (
+            <Skeleton className="size-8 rounded-full" />
+          ) : user ? (
+            <UserMenu user={user} onLogout={handleLogout} />
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <ButtonLink href="/login" variant="ghost" size="sm">
@@ -98,7 +116,7 @@ export default function Navbar({ user = null, onLogout }) {
                 );
               })}
             </nav>
-            {!user && (
+            {!isPending && !user && (
               <div className="grid grid-cols-2 gap-3 sm:hidden">
                 <ButtonLink href="/login" variant="outline" fullWidth onClick={close}>
                   Login
