@@ -8,6 +8,7 @@ import StatusBadge from "@/components/ui/status-badge";
 import { useList } from "@/hooks/use-list";
 import { api } from "@/lib/api-client";
 import { formatDate } from "@/lib/format";
+import BanButton from "./ban-button";
 import PersonCell from "./person-cell";
 import RejectDialog from "./reject-dialog";
 
@@ -28,18 +29,23 @@ export default function SellersTable() {
   }
 
   const columns = [
-    { label: "Seller", render: (user) => <PersonCell user={user} /> },
+    { label: "Seller", render: (user) => <PersonCell user={user} href={`/dashboard/admin/users/${user._id}`} /> },
     { label: "Business", render: ({ businessName }) => businessName || "Not added yet" },
     {
       label: "Joined",
       render: ({ createdAt }) => formatDate(createdAt),
       className: "whitespace-nowrap",
     },
-    { label: "Status", render: ({ sellerStatus }) => <StatusBadge status={sellerStatus} /> },
+    {
+      label: "Status",
+      render: ({ sellerStatus, isBanned }) => (
+        <StatusBadge status={isBanned ? "banned" : sellerStatus} />
+      ),
+    },
     {
       label: "Actions",
-      render: ({ _id, name, sellerStatus }) => (
-        <div className="flex gap-2">
+      render: ({ _id, name, sellerStatus, isBanned }) => (
+        <div className="flex flex-wrap gap-2 max-md:justify-end">
           {sellerStatus !== "approved" && (
             <ActionDialog
               label="Approve"
@@ -58,6 +64,7 @@ export default function SellersTable() {
               onReject={(reason) => setStatus(_id, { status: "rejected", reason })}
             />
           )}
+          <BanButton user={{ _id, name, isBanned }} onChange={list.refresh} />
         </div>
       ),
     },

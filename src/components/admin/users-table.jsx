@@ -9,6 +9,7 @@ import StatusBadge from "@/components/ui/status-badge";
 import { useList } from "@/hooks/use-list";
 import { api } from "@/lib/api-client";
 import { formatDate } from "@/lib/format";
+import BanButton from "./ban-button";
 import PersonCell from "./person-cell";
 
 const ROLES = [
@@ -21,14 +22,14 @@ const ROLE_NAMES = { user: "Buyer", seller: "Seller", admin: "Admin" };
 export default function UsersTable() {
   const list = useList("/users");
 
-  async function send(path, body) {
-    const { message } = await api(path, { method: "PATCH", body });
+  async function promote(id) {
+    const { message } = await api(`/users/${id}/promote`, { method: "PATCH" });
     await list.refresh();
     return message;
   }
 
   const columns = [
-    { label: "User", render: (user) => <PersonCell user={user} /> },
+    { label: "User", render: (user) => <PersonCell user={user} href={`/dashboard/admin/users/${user._id}`} /> },
     { label: "Role", render: ({ role }) => ROLE_NAMES[role] },
     {
       label: "Status",
@@ -50,38 +51,21 @@ export default function UsersTable() {
     },
     {
       label: "Actions",
-      render: ({ _id, name, role, isBanned }) =>
-        role === "admin" ? (
+      render: (user) =>
+        user.role === "admin" ? (
           <span className="text-muted">None</span>
         ) : (
           <div className="flex flex-wrap gap-2 max-md:justify-end">
-            {role === "user" && !isBanned && (
+            {user.role === "user" && !user.isBanned && (
               <ActionDialog
                 label="Make seller"
-                title={`Make ${name} a seller?`}
+                title={`Make ${user.name} a seller?`}
                 description="They can list items straight away, without an application."
-                buttonProps={{ "aria-label": `Make ${name} a seller` }}
-                onConfirm={() => send(`/users/${_id}/promote`)}
+                buttonProps={{ "aria-label": `Make ${user.name} a seller` }}
+                onConfirm={() => promote(user._id)}
               />
             )}
-            {isBanned ? (
-              <ActionDialog
-                label="Unban"
-                title={`Unban ${name}?`}
-                description="They can log in, buy and sell again."
-                buttonProps={{ "aria-label": `Unban ${name}` }}
-                onConfirm={() => send(`/users/${_id}/ban`, { isBanned: false })}
-              />
-            ) : (
-              <ActionDialog
-                label="Ban"
-                title={`Ban ${name}?`}
-                description="They lose access at once and their listings are hidden."
-                status="danger"
-                buttonProps={{ "aria-label": `Ban ${name}` }}
-                onConfirm={() => send(`/users/${_id}/ban`, { isBanned: true })}
-              />
-            )}
+            <BanButton user={user} onChange={list.refresh} />
           </div>
         ),
     },

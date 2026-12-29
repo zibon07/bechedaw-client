@@ -32,7 +32,7 @@ const ICONS = {
   Sales: Truck,
   Purchases: ShoppingBag,
   Users,
-  "Seller Requests": Store,
+  Sellers: Store,
   Listings: Tag,
   Categories: Shapes,
   Orders: ClipboardList,

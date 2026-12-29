@@ -17,8 +17,12 @@ const PAYMENT_STATUSES = [
   ["refunded", "Refunded"],
 ];
 
-export default function OrdersTable() {
-  const list = useList("/orders/admin");
+export default function OrdersTable({
+  path = "/orders/admin",
+  showFilters = true,
+  emptyTitle = "No orders yet",
+}) {
+  const list = useList(path);
 
   const columns = [
     {
@@ -68,18 +72,20 @@ export default function OrdersTable() {
 
   return (
     <>
-      <FilterBar>
-        <SearchFilter list={list} placeholder="Order #, name or email" />
-        <SelectFilter list={list} name="status" label="All statuses" options={ORDER_STATUS_OPTIONS} />
-        <SelectFilter list={list} name="paymentStatus" label="All payments" options={PAYMENT_STATUSES} />
-        <SelectFilter list={list} name="refund" label="Any refund state" options={[["requested", "Refund requested"]]} />
-        <DateFilter list={list} />
-      </FilterBar>
+      {showFilters && (
+        <FilterBar>
+          <SearchFilter list={list} placeholder="Order #, name or email" />
+          <SelectFilter list={list} name="status" label="All statuses" options={ORDER_STATUS_OPTIONS} />
+          <SelectFilter list={list} name="paymentStatus" label="All payments" options={PAYMENT_STATUSES} />
+          <SelectFilter list={list} name="refund" label="Any refund state" options={[["requested", "Refund requested"]]} />
+          <DateFilter list={list} />
+        </FilterBar>
+      )}
       <DataTable
         label="orders"
         list={list}
         columns={columns}
-        empty={{ icon: ClipboardList, title: "No orders yet" }}
+        empty={{ icon: ClipboardList, title: emptyTitle }}
       />
     </>
   );

@@ -13,8 +13,10 @@ import { useApi } from "@/hooks/use-api";
 import { useList } from "@/hooks/use-list";
 import { api } from "@/lib/api-client";
 import { formatDate, formatPrice } from "@/lib/format";
-import { CONDITION_LABELS, LISTING_STATUS_OPTIONS } from "@/lib/listing-options";
+import { CONDITION_LABELS, LISTING_STATUS_OPTIONS, SORT_LABELS } from "@/lib/listing-options";
 import RejectDialog from "./reject-dialog";
+
+const { newest: NEWEST_LABEL, ...OTHER_SORTS } = SORT_LABELS;
 
 function FeatureButton({ listing, onChange }) {
   const [isPending, setIsPending] = useState(false);
@@ -73,8 +75,8 @@ function ListingFacts({ listing }) {
   );
 }
 
-export default function ListingsTable() {
-  const list = useList("/listings/admin");
+export default function ListingsTable({ path = "/listings/admin", showFilters = true }) {
+  const list = useList(path);
   const { data: categories = [] } = useApi("/categories/all");
 
   async function update(id, action, body) {
@@ -161,16 +163,24 @@ export default function ListingsTable() {
 
   return (
     <>
-      <FilterBar>
-        <SearchFilter list={list} placeholder="Title or description" />
-        <SelectFilter list={list} name="status" label="All statuses" options={LISTING_STATUS_OPTIONS} />
-        <SelectFilter
-          list={list}
-          name="category"
-          label="All categories"
-          options={categories.map(({ _id, name }) => [_id, name])}
-        />
-      </FilterBar>
+      {showFilters && (
+        <FilterBar>
+          <SearchFilter list={list} placeholder="Title or description" />
+          <SelectFilter list={list} name="status" label="All statuses" options={LISTING_STATUS_OPTIONS} />
+          <SelectFilter
+            list={list}
+            name="category"
+            label="All categories"
+            options={categories.map(({ _id, name }) => [_id, name])}
+          />
+          <SelectFilter
+            list={list}
+            name="sort"
+            label={NEWEST_LABEL}
+            options={Object.entries(OTHER_SORTS)}
+          />
+        </FilterBar>
+      )}
       <DataTable
         label="listings"
         list={list}
