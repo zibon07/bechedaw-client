@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import Container from "@/components/ui/container";
 import Logo from "@/components/ui/logo";
+import { CONTACT } from "@/lib/contact-details";
 import NewsletterForm from "./newsletter-form";
 import SocialLinks from "./social-links";
 
@@ -26,9 +27,9 @@ const LINK_GROUPS = [
 ];
 
 const CONTACTS = [
-  { icon: Mail, text: "support@bechedaw.example" },
-  { icon: Phone, text: "+880 1700-000000" },
-  { icon: MapPin, text: "Dhaka, Bangladesh" },
+  { icon: Mail, text: CONTACT.email },
+  { icon: Phone, text: CONTACT.phone },
+  { icon: MapPin, text: CONTACT.address },
 ];
 
 export default function Footer() {
