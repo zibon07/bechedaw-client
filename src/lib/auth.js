@@ -1,11 +1,12 @@
 import "server-only";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { betterAuth } from "better-auth";
-import { APIError, createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { ObjectId } from "mongodb";
 import { db } from "./db";
+import { isDemoAccount } from "./demo-accounts";
 import { getNameError, getPasswordError } from "./validation";
 
 const PASSWORD_FIELDS = {
@@ -53,6 +54,15 @@ export const auth = betterAuth({
       if (passwordField) {
         const error = getPasswordError(ctx.body?.[passwordField]);
         if (error) throw new APIError("BAD_REQUEST", { message: error });
+      }
+      // The demo logins are public, so nobody may lock the others out.
+      if (ctx.path === "/change-password") {
+        const session = await getSessionFromCtx(ctx);
+        if (isDemoAccount(session?.user.email)) {
+          throw new APIError("FORBIDDEN", {
+            message: "The password of a demo account cannot be changed.",
+          });
+        }
       }
       if (ctx.path === "/sign-up/email") {
         const error = getNameError(ctx.body?.name);

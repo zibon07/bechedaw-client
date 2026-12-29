@@ -25,6 +25,8 @@ Bechedaw.com is a community marketplace for pre-owned goods in Bangladesh. It ma
 
 ## Test accounts
 
+The [login page](https://bechedaw-market.vercel.app/login) has a one-click button for each demo role.
+
 | Role | Email | Password |
 | --- | --- | --- |
 | Admin | admin@bechedaw.test | `Bechedaw1545` |
@@ -32,6 +34,14 @@ Bechedaw.com is a community marketplace for pre-owned goods in Bangladesh. It ma
 | Buyer | buyer@bechedaw.test | `Bechedaw1545` |
 
 Test card: `4242 4242 4242 4242`, any future date and any CVC.
+
+### Five-minute tour
+
+1. **Seller:** add a listing. It stays pending.
+2. **Admin:** approve it under Listings, and it appears on the site.
+3. **Buyer:** open the listing and buy it with the test card.
+4. **Seller:** mark the order as shipped under Sales.
+5. **Buyer:** mark it as delivered and leave a review.
 
 ## Features
 
