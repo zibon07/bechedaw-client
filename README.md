@@ -54,6 +54,10 @@ Start the [server](https://github.com/zibon07/bechedaw-server) first.
 2. Copy `.env.example` to `.env.local` and fill in the values
 3. `npm run dev`, then open http://localhost:3000
 
+## Deployment
+
+Hosted on Vercel. Every push to `main` is deployed automatically. Set the variables from `.env.example` in the Vercel project, with `BETTER_AUTH_URL` as the site address and `NEXT_PUBLIC_API_URL` as the API address.
+
 ## npm packages
 
 next, react, @heroui/react, tailwindcss, better-auth, @better-auth/mongo-adapter, mongodb, swr, recharts, jspdf, motion, lucide-react
