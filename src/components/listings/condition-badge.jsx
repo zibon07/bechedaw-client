@@ -10,7 +10,7 @@ const STYLES = {
 export default function ConditionBadge({ condition, className = "" }) {
   return (
     <span
-      className={`rounded-full px-3 py-1 text-xs font-semibold ${STYLES[condition]} ${className}`}
+      className={`rounded-full px-2.5 py-0.5 text-xs sm:px-3 sm:py-1 font-semibold ${STYLES[condition]} ${className}`}
     >
       {CONDITION_LABELS[condition]}
     </span>

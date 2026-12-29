@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useOptimistic, useState, useTransition } from "react";
 import { getListingsHref } from "@/lib/listing-query";
 import { CONDITION_LABELS } from "@/lib/listing-options";
+import SortSelect from "./sort-select";
 
 const FIELD =
   "h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
@@ -54,18 +55,20 @@ export default function ListingFilters({ params, categories }) {
 
   return (
     <aside aria-label="Filters">
-      <Button
-        variant="outline"
-        fullWidth
-        className="lg:hidden"
-        aria-expanded={isOpen}
-        aria-controls="listing-filters"
-        onPress={() => setIsOpen(!isOpen)}
-      >
-        <SlidersHorizontal className="size-4" aria-hidden="true" />
-        {isOpen ? "Hide filters" : "Show filters"}
-        {activeCount > 0 && ` (${activeCount})`}
-      </Button>
+      <div className="grid grid-cols-2 gap-3 lg:hidden">
+        <Button
+          variant="outline"
+          fullWidth
+          aria-expanded={isOpen}
+          aria-controls="listing-filters"
+          onPress={() => setIsOpen(!isOpen)}
+        >
+          <SlidersHorizontal className="size-4" aria-hidden="true" />
+          {isOpen ? "Hide filters" : "Filters"}
+          {activeCount > 0 && ` (${activeCount})`}
+        </Button>
+        <SortSelect params={params} />
+      </div>
 
       <form
         id="listing-filters"

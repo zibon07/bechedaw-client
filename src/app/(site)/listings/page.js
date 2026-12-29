@@ -17,22 +17,22 @@ export default async function ListingsPage({ searchParams }) {
   const categories = (await fetchPublic("/categories"))?.data ?? [];
 
   return (
-    <Container className="py-10">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <Container className="py-6 sm:py-10">
+      <div className="mb-5 sm:mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="break-words text-3xl font-bold sm:text-4xl">
+          <h1 className="break-words text-2xl font-bold sm:text-4xl">
             {params.search ? `Results for “${params.search}”` : "Browse listings"}
           </h1>
-          <p className="mt-2 text-muted">Pre-owned goods from verified sellers.</p>
+          <p className="mt-1 text-muted sm:mt-2">Pre-owned goods from verified sellers.</p>
         </div>
-        <SortSelect params={params} />
+        <SortSelect params={params} className="hidden shrink-0 lg:flex" />
       </div>
-      <div className="grid items-start gap-8 lg:grid-cols-[260px_1fr]">
+      <div className="grid items-start gap-5 lg:gap-8 lg:grid-cols-[260px_1fr]">
         <ListingFilters params={params} categories={categories} />
         <section aria-label="Results">
           <Suspense
             key={toQueryString(params)}
-            fallback={<ListingGridSkeleton count={9} className="" />}
+            fallback={<ListingGridSkeleton count={12} className="" />}
           >
             <ListingResults params={params} />
           </Suspense>

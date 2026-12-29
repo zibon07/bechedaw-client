@@ -8,7 +8,7 @@ import { getListingsHref, toQueryString } from "@/lib/listing-query";
 import ListingGrid from "./listing-grid";
 
 export default async function ListingResults({ params }) {
-  const result = await fetchPublic(`/listings${toQueryString({ ...params, limit: 9 })}`);
+  const result = await fetchPublic(`/listings${toQueryString({ ...params, limit: 12 })}`);
 
   if (!result) {
     return (

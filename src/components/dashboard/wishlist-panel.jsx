@@ -15,7 +15,7 @@ import { api } from "@/lib/api-client";
 export default function WishlistPanel() {
   const [page, setPage] = useState(1);
   const [removingId, setRemovingId] = useState(null);
-  const { data: listings, meta, error, refresh } = useApi(`/wishlist?limit=9&page=${page}`);
+  const { data: listings, meta, error, refresh } = useApi(`/wishlist?limit=12&page=${page}`);
 
   async function remove(id) {
     setRemovingId(id);
@@ -47,9 +47,9 @@ export default function WishlistPanel() {
 
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
         {listings.map((listing) => (
-          <li key={listing._id} className="relative">
+          <li key={listing._id} className="relative min-w-0">
             <ListingCard listing={listing} />
             <Button
               isIconOnly
@@ -58,7 +58,7 @@ export default function WishlistPanel() {
               aria-label={`Remove ${listing.title} from wishlist`}
               isPending={removingId === listing._id}
               onPress={() => remove(listing._id)}
-              className="absolute right-3 top-3 bg-surface shadow"
+              className="absolute right-2 top-2 sm:right-3 sm:top-3 bg-surface shadow"
             >
               <Trash2 className="size-4 text-danger" aria-hidden="true" />
             </Button>
