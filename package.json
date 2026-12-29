@@ -13,12 +13,14 @@
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
     "better-auth": "^1.7.32",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.96.0",
     "mongodb": "^7.10.1",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
     "swr": "^2.5.1"
   },
   "devDependencies": {

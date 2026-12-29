@@ -1,7 +1,7 @@
-import ProfileSummary from "@/components/dashboard/profile-summary";
+import DashboardHeading from "@/components/dashboard/dashboard-heading";
 
 export const metadata = { title: "Admin dashboard" };
 
 export default function AdminDashboardPage() {
-  return <ProfileSummary />;
+  return <DashboardHeading title="Admin overview" />;
 }
