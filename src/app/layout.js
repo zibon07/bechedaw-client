@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, Hind_Siliguri } from "next/font/google";
 import { Toast } from "@heroui/react";
 import "./globals.css";
 
@@ -10,6 +10,14 @@ const heading = Bricolage_Grotesque({
 const body = Figtree({
   variable: "--font-body",
   subsets: ["latin"],
+});
+
+// Only used for characters the other fonts lack, such as ৳ and Bangla text.
+const bengali = Hind_Siliguri({
+  variable: "--font-bengali",
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  preload: false,
 });
 
 export const metadata = {
@@ -26,7 +34,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${heading.variable} ${body.variable} antialiased`}
+      className={`${heading.variable} ${body.variable} ${bengali.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <Toast.Provider placement="bottom" />

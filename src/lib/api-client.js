@@ -41,7 +41,7 @@ export function resetApiState() {
   return mutate(() => true, undefined, { revalidate: false });
 }
 
-async function send(path, { method, body, token }) {
+async function send(path, { method, body, token, timeout }) {
   try {
     return await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
       method,
@@ -50,7 +50,7 @@ async function send(path, { method, body, token }) {
         ...(body && { "Content-Type": "application/json" }),
       },
       body: body && JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeout),
     });
   } catch {
     throw new ApiError("Could not reach the server. Please try again.", 0);
@@ -61,10 +61,15 @@ async function send(path, { method, body, token }) {
  * Calls a protected API route as the logged-in user and returns { data, meta, message }.
  * A failed request never logs the user out; it only throws an ApiError.
  */
-export async function api(path, { method = "GET", body } = {}) {
-  let response = await send(path, { method, body, token: await getToken() });
+export async function api(path, { method = "GET", body, timeout = TIMEOUT_MS } = {}) {
+  let response = await send(path, { method, body, timeout, token: await getToken() });
   if (response.status === 401) {
-    response = await send(path, { method, body, token: await getToken({ refresh: true }) });
+    response = await send(path, {
+      method,
+      body,
+      timeout,
+      token: await getToken({ refresh: true }),
+    });
   }
 
   const result = await response.json().catch(() => null);

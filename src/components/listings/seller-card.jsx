@@ -1,8 +1,9 @@
 import { BadgeCheck } from "lucide-react";
+import StarRating from "@/components/ui/star-rating";
 import UserAvatar from "@/components/ui/user-avatar";
 import { formatDate } from "@/lib/format";
 
-export default function SellerCard({ seller }) {
+export default function SellerCard({ seller, rating }) {
   const name = seller.businessName || seller.name;
 
   return (
@@ -16,6 +17,15 @@ export default function SellerCard({ seller }) {
           <span className="truncate">{name}</span>
           <BadgeCheck className="size-4 shrink-0 text-success" aria-label="Verified seller" />
         </p>
+        {rating?.count > 0 && (
+          <a
+            href="#reviews"
+            className="flex items-center gap-1.5 text-sm hover:text-accent hover:underline"
+          >
+            <StarRating rating={rating.average} className="size-3.5" />
+            {rating.average} ({rating.count})
+          </a>
+        )}
         <p className="text-sm text-muted">Member since {formatDate(seller.createdAt)}</p>
       </div>
     </section>

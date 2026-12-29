@@ -7,6 +7,7 @@ import ListingActions from "@/components/listings/listing-actions";
 import ListingGallery from "@/components/listings/listing-gallery";
 import ListingGrid, { ListingGridSkeleton } from "@/components/listings/listing-grid";
 import SellerCard from "@/components/listings/seller-card";
+import SellerReviews from "@/components/reviews/seller-reviews";
 import ViewCounter from "@/components/listings/view-counter";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
@@ -47,6 +48,7 @@ async function SimilarListings({ listing }) {
 export default async function ListingPage({ params }) {
   const listing = await getListing((await params).id);
   if (!listing) notFound();
+  const reviews = await fetchPublic(`/reviews/seller/${listing.sellerId}?limit=5`);
 
   return (
     <Container className="py-8">
@@ -104,7 +106,9 @@ export default async function ListingPage({ params }) {
             </li>
           </ul>
           <ListingActions listingId={listing._id} sellerId={listing.sellerId} />
-          {listing.seller && <SellerCard seller={listing.seller} />}
+          {listing.seller && (
+            <SellerCard seller={listing.seller} rating={reviews?.meta.rating} />
+          )}
         </div>
       </div>
 
@@ -114,6 +118,8 @@ export default async function ListingPage({ params }) {
           {listing.description}
         </p>
       </section>
+
+      <SellerReviews result={reviews} />
 
       {listing.category && (
         <Suspense fallback={<div className="mt-16"><ListingGridSkeleton count={4} /></div>}>

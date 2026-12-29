@@ -35,8 +35,8 @@
 @theme inline {
   --color-brand-dark: var(--brand-dark);
   --color-brand-amber: var(--brand-amber);
-  --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-heading), var(--font-body), sans-serif;
+  --font-sans: var(--font-body), var(--font-bengali), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), var(--font-bengali), sans-serif;
 }
 
 html {

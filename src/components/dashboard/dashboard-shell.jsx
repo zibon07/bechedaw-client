@@ -3,6 +3,7 @@
 import { Drawer } from "@heroui/react";
 import { Menu, Store } from "lucide-react";
 import { useState } from "react";
+import AssistantWidget from "@/components/assistant/assistant-widget";
 import UserMenu from "@/components/layout/user-menu";
 import ButtonLink from "@/components/ui/button-link";
 import Logo from "@/components/ui/logo";
@@ -51,6 +52,8 @@ export default function DashboardShell({ user: initialUser, children }) {
           {children}
         </main>
       </div>
+
+      {initialUser.role !== "admin" && <AssistantWidget />}
 
       <Drawer.Backdrop isOpen={isMenuOpen} onOpenChange={setIsMenuOpen}>
         <Drawer.Content placement="left">

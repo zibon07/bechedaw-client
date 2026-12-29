@@ -4,6 +4,7 @@ import FeaturedListings from "@/components/home/featured-listings";
 import Hero from "@/components/home/hero";
 import HowItWorks from "@/components/home/how-it-works";
 import SellCta from "@/components/home/sell-cta";
+import Testimonials from "@/components/home/testimonials";
 import WhyChooseUs from "@/components/home/why-choose-us";
 import { ListingGridSkeleton } from "@/components/listings/listing-grid";
 import ButtonLink from "@/components/ui/button-link";
@@ -39,6 +40,9 @@ export default function HomePage() {
         </Suspense>
       </Container>
       <WhyChooseUs />
+      <Suspense fallback={null}>
+        <Testimonials />
+      </Suspense>
       <SellCta />
     </>
   );
