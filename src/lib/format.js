@@ -27,3 +27,15 @@ export function formatTimeAgo(value) {
   const [unit, size] = TIME_UNITS.find(([, length]) => seconds >= length) ?? [];
   return unit ? relativeFormat.format(-Math.floor(seconds / size), unit) : "Just now";
 }
+
+export function formatDateTime(value) {
+  return new Date(value).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Dhaka",
+  });
+}
